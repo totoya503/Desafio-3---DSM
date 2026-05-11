@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.desafio3.ui.fragments.LoginFragment"
+        android:label="Iniciar Sesión"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_candidateHomeFragment"
+            app:destination="@id/candidateHomeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_interviewerHomeFragment"
+            app:destination="@id/interviewerHomeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.desafio3.ui.fragments.RegisterFragment"
+        android:label="Registro"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_registerFragment_to_candidateHomeFragment"
+            app:destination="@id/candidateHomeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_registerFragment_to_interviewerHomeFragment"
+            app:destination="@id/interviewerHomeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/candidateHomeFragment"
+        android:name="com.example.desafio3.ui.fragments.CandidateHomeFragment"
+        android:label="Ofertas Laborales"
+        tools:layout="@layout/fragment_candidate_home">
+        <action
+            android:id="@+id/action_candidateHomeFragment_to_myApplicationsFragment"
+            app:destination="@id/myApplicationsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/interviewerHomeFragment"
+        android:name="com.example.desafio3.ui.fragments.InterviewerHomeFragment"
+        android:label="Solicitudes Recibidas"
+        tools:layout="@layout/fragment_interviewer_home" />
+
+    <fragment
+        android:id="@+id/myApplicationsFragment"
+        android:name="com.example.desafio3.ui.fragments.MyApplicationsFragment"
+        android:label="Mis Aplicaciones"
+        tools:layout="@layout/fragment_my_applications" />
+
+</navigation>
